@@ -1,0 +1,19 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: ReverseProxy
+metadata:
+  name: plugin-cat-cursor-assets
+rules:
+  - path: /cat-cursor.js
+    file:
+      directory: static
+      filename: cat-cursor.js
+---
+apiVersion: plugin.halo.run/v1alpha1
+kind: ExtensionDefinition
+metadata:
+  name: plugin-cat-cursor-head
+spec:
+  extensionPointName: template-head-processor
+  className: local.halo.catcursor.CursorHeadProcessor
+  displayName: 猫猫光标
+  description: 在匹配的前台页面加载猫咪动画。

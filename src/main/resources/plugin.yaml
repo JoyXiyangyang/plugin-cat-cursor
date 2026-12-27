@@ -1,0 +1,17 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  name: plugin-cat-cursor
+spec:
+  enabled: false
+  requires: ">=2.27.0"
+  settingName: plugin-cat-cursor-settings
+  configMapName: plugin-cat-cursor-configmap
+  displayName: 猫猫光标
+  description: 让宠物在博客里追逐鼠标、挥爪和玩毛线球。提供 12 款猫咪和 6 款其他宠物，可固定选择或按范围随机。
+  author:
+    name: Cat Cursor for Halo contributors
+  logo: logo.svg
+  license:
+    - name: MIT
+      url: https://opensource.org/license/mit

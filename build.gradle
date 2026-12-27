@@ -1,0 +1,66 @@
+plugins {
+    id 'java'
+    id 'com.diffplug.spotless' version '8.10.2'
+    id 'run.halo.plugin.devtools' version '0.9.0'
+}
+
+group = 'local.halo.catcursor'
+repositories { mavenCentral() }
+
+dependencies {
+    implementation platform('run.halo.tools.platform:plugin:2.27.0')
+    compileOnly 'run.halo.app:api'
+    testImplementation 'run.halo.app:api'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+test { useJUnitPlatform() }
+halo { version = '2.28.0' }
+spotless {
+    java {
+        palantirJavaFormat('2.90.0')
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
+
+// Bundle the original scripts without publishing their globals on the host page.
+def script = layout.buildDirectory.file('generated/cursor/cat-cursor.js')
+def bundle = tasks.register('bundleCursor') {
+    inputs.files(fileTree('src/main/frontend'), fileTree('vendor/catcursor'))
+    outputs.file(script)
+    doLast {
+        def out = script.get().asFile
+        out.parentFile.mkdirs()
+        def source = { path -> file(path).getText('UTF-8') }
+        def parts = [
+            '/*! CatCursor contributors (MIT). See META-INF/licenses/CatCursor.txt */',
+            '(() => { "use strict";',
+            'const engine = {};',
+            '((globalThis, module) => {',
+            source('vendor/catcursor/cat.js'),
+            '})(engine, undefined);',
+            'const { CatRig, CatController } = engine;',
+            source('vendor/catcursor/yarn.js'),
+            source('src/main/frontend/coats.js'),
+            source('src/main/frontend/fox.js'),
+            source('src/main/frontend/yarn-layer.js'),
+            source('src/main/frontend/cursor.js'),
+            '})();'
+        ]
+        out.setText(parts.join('\n'), 'UTF-8')
+    }
+}
+
+processResources {
+    from(bundle) { into 'static' }
+    from('vendor/catcursor/LICENSE') {
+        into 'META-INF/licenses'
+        rename { 'CatCursor.txt' }
+    }
+    from('vendor/catcursor/NOTICE.md') { into 'META-INF/licenses' }
+    from('LICENSE') { into 'META-INF' }
+}

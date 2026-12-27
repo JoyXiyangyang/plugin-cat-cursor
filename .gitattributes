@@ -1,0 +1,8 @@
+* text=auto eol=lf
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+/LICENSE text eol=crlf
+vendor/catcursor/* -text
+*.jar binary
+*.png binary
+*.gif binary

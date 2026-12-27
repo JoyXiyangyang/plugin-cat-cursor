@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>猫猫光标 · 互动预览</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#faf6ec;--ink:#352c28;--muted:#796d61;--edge:#dfd6c6;--pad:#fffdf7;--dot:#82602e20;--accent:#b34d22}
+:root.dark{color-scheme:dark;--paper:#1e252c;--ink:#fdf5e7;--muted:#c2b9ad;--edge:#465057;--pad:#29333c;--dot:#fcf6e519;--accent:#ffb986}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif}
+main{min-height:100svh;max-width:1300px;margin:auto;padding:24px clamp(14px,4vw,56px) 32px;display:flex;flex-direction:column;gap:22px}
+header,.tools,.row,.pair{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header b{font-size:21px;letter-spacing:.05em}
+header small{font-size:12px;letter-spacing:.06em}
+header svg{width:40px;height:40px}
+button,select{font:inherit;border-radius:12px;border:1px solid var(--edge);background:var(--pad);color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.tools button,select{padding:7px 14px;font-size:14px}
+#play{position:relative;isolation:isolate;min-height:340px;flex:1;overflow:hidden;border:1px solid var(--edge);border-radius:26px;background:radial-gradient(circle,var(--dot) 1px,transparent 1.5px) 0 0/20px 20px,var(--pad);user-select:none;display:flex;justify-content:center;align-items:flex-end;padding:32px 18px;text-align:center}
+#play strong{font-size:clamp(22px,2.3vw,34px);letter-spacing:.04em}
+#play p{margin:.35em auto;font-size:14px;color:var(--muted)}
+#play .name{position:absolute;top:20px;left:22px;font-size:14px;letter-spacing:.06em;color:var(--accent);background:var(--paper);border-radius:30px;padding:5px 14px;font-weight:600}
+#play .tip{max-width:46em}
+#play .touch{display:none}
+@media (hover:none) and (pointer:coarse){#play .mouse{display:none}#play .touch{display:block}}
+.group{display:flex;gap:4px;border-radius:14px;border:1px solid var(--edge);padding:4px}
+.group button{font-size:15px;font-weight:600;background:transparent;border:0;padding:6px 16px;border-radius:10px}
+.group button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.group span{font-weight:400;margin-left:6px;font-size:13px;opacity:.76}
+.row h2{font-size:17px;margin:0}
+small{color:var(--muted)}
+#picker{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-top:12px}
+#picker button{font-size:13px;padding:6px 0 10px}
+#picker.other{grid-template-columns:repeat(6,1fr)}
+#picker.other button{display:flex;align-items:center;justify-content:center;font-size:15px;min-height:126px;gap:4px}
+#picker.other button[hidden]{display:none}
+#picker.other img{margin:0;width:53%}
+#picker button:hover{border-color:var(--accent)}
+#picker button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent);font-weight:700;border-color:transparent}
+#picker img{display:block;width:100%;max-width:88px;margin:0 auto}
+@media (max-width:1100px){#picker{grid-template-columns:repeat(6,1fr)}#picker img{max-width:66px}#picker.other button{flex-direction:column;font-size:14px;min-height:0}#picker.other img{width:100%;max-width:94px}}
+@media (max-width:620px){main{gap:14px;padding-bottom:74px}.tools{gap:6px}.tools button,select{padding:6px 9px}#picker{grid-template-columns:repeat(4,1fr)}#picker.other{grid-template-columns:repeat(3,1fr)}#play{min-height:315px;padding:16px 12px}#play p{font-size:13px}.group button{padding:6px 12px}#picker button{font-size:12px}
+  header{padding-right:42px}header small{display:none}
+  #halo-cat-cursor::part(toggle){top:22px;right:14px;bottom:auto;left:auto}
+}
+@media (max-width:365px){#picker{grid-template-columns:repeat(3,1fr)}.tools button,select{padding:6px}}
+</style>
+<main>
+  <header>
+    <div class="pair">{{LOGO}}<b>猫猫光标</b><small>HALO · 离线互动预览</small></div>
+    <div class="tools">
+      <select id="size" aria-label="宠物大小">
+        <option value=".7">小号</option><option value="1">中号</option><option value="1.3" selected>大号</option>
+      </select>
+      <button id="pointer" aria-pressed="false">红点指针</button>
+      <button id="theme" aria-pressed="false">深色背景</button>
+    </div>
+  </header>
+  <section id="play">
+    <div class="name" id="current" aria-live="polite"></div>
+    <div class="tip"><strong>来陪我玩一会儿</strong>
+      <p class="mouse">移动鼠标让我追，单击看我挥爪，按住拖动玩毛线球。<br>松开按键，快速左右晃动鼠标，看看我会不会晕！</p>
+      <p class="touch">轻点空白处让我挥爪，停一会儿我就会睡着。<br>在下方选择一只宠物，试试它的动作。</p>
+    </div>
+  </section>
+  <section>
+    <div class="row">
+      <div class="group" role="group" aria-label="宠物分组">
+        <button id="cats" aria-pressed="true" aria-controls="picker">猫咪<span>12</span></button>
+        <button id="others" aria-pressed="false" aria-controls="picker">其他宠物<span>6</span></button>
+      </div>
+      <small>点击爪印可以暂停和恢复动画</small>
+    </div>
+    <div id="picker" role="group" aria-label="选择宠物"></div>
+  </section>
+</main>
+<!-- {{LICENSE}} -->
+<script id="cursor-source" type="text/plain">{{BUNDLE}}</script>
+<script>
+const list = {{PETS}};
+const $ = id => document.getElementById(id);
+let active = 1;
+function mount() {
+  document.getElementById('halo-cat-cursor')?.remove();
+  document.getElementById('live')?.remove();
+  for(const [i,b] of [...$('picker').children].entries()) b.setAttribute('aria-pressed',String(i===active));
+  $('current').textContent = String(active+1).padStart(2,'0')+'  /  '+list[active].name;
+  if (document.activeElement===$('size')) $('size').blur();
+  queueMicrotask(()=>{
+    const s = document.createElement('script');
+    s.id='live';
+    s.dataset.coat=list[active].id;
+    s.dataset.scale=$('size').value;
+    s.dataset.pointer=$('pointer').getAttribute('aria-pressed')==='true'?'dot':'native';
+    s.dataset.mobile='true';
+    s.textContent=$('cursor-source').textContent;
+    document.body.append(s);
+    const r=$('play').getBoundingClientRect();
+    $('play').dispatchEvent(new PointerEvent('pointermove',{pointerType:'mouse',isPrimary:true,bubbles:true,
+        clientX:r.left+r.width*.5,clientY:r.top+r.height*.42}));
+  });
+}
+for(const [i,pet] of list.entries()){
+  const b=document.createElement('button'), image=new Image();
+  image.alt='';image.src=pet.icon;b.append(image,pet.name);
+  b.hidden=!pet.cat;
+  b.onclick=()=>{active=i;mount()};
+  $('picker').append(b);
+}
+const last = { cats: active, others: list.findIndex(p=>p.id==='fox') };
+for(const key of ['cats','others']){
+  $(key).onclick=()=>{
+    const group=list[active].cat?'cats':'others';
+    if(group===key) return;
+    last[group]=active;
+    active=last[key];
+    $(group).setAttribute('aria-pressed','false');
+    $(key).setAttribute('aria-pressed','true');
+    $('picker').classList.toggle('other',key==='others');
+    for(const [i,b] of [...$('picker').children].entries()) b.hidden=list[i].cat!==(key==='cats');
+    mount();
+  };
+}
+$('size').onchange=mount;
+$('theme').onclick=()=>{
+  const dark=document.documentElement.classList.toggle('dark');
+  $('theme').textContent=dark?'浅色背景':'深色背景';
+  $('theme').setAttribute('aria-pressed',String(dark));
+  mount();
+};
+$('pointer').onclick=()=>{
+  const dot=$('pointer').getAttribute('aria-pressed')!=='true';
+  $('pointer').setAttribute('aria-pressed',String(dot));
+  $('pointer').textContent=dot?'原生指针':'红点指针';
+  mount();
+};
+mount();
+</script>
+</html>

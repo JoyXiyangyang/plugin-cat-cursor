@@ -1,0 +1,11 @@
+.gradle/
+build/
+.qa/
+node_modules/
+.idea/
+*.iml
+workplace/
+/plans/
+*.log
+.env
+.env.*

@@ -1,0 +1,116 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: plugin-cat-cursor-settings
+spec:
+  forms:
+    - group: appearance
+      label: 宠物外观
+      formSchema:
+        - $formkit: select
+          name: coat
+          label: 选择宠物
+          help: 选择随机时，访客在同一标签页刷新和切换文章都会保留同一只宠物。
+          value: black
+          options:
+            - { label: 随机猫咪（12 款）, value: random }
+            - { label: 随机其他宠物（6 款）, value: random-other }
+            - { label: 随机全部宠物（18 款）, value: random-all }
+            - { label: 猫咪 · 黑猫, value: black }
+            - { label: 猫咪 · 橘猫, value: orange }
+            - { label: 猫咪 · 白猫, value: white }
+            - { label: 猫咪 · 狸花, value: tabby }
+            - { label: 猫咪 · 奶牛, value: tuxedo }
+            - { label: 猫咪 · 三花, value: calico }
+            - { label: 猫咪 · 英短蓝猫, value: british }
+            - { label: 猫咪 · 美短银虎斑, value: american }
+            - { label: 猫咪 · 暹罗猫, value: siamese }
+            - { label: 猫咪 · 布偶猫, value: ragdoll }
+            - { label: 猫咪 · 缅因猫, value: maine }
+            - { label: 猫咪 · 孟加拉豹猫, value: bengal }
+            - { label: 其他宠物 · 棕色小狗, value: dog }
+            - { label: 其他宠物 · 巴哥犬, value: pug }
+            - { label: 其他宠物 · 腊肠犬, value: dachshund }
+            - { label: 其他宠物 · 金丝熊, value: hamster }
+            - { label: 其他宠物 · 灰兔, value: rabbit }
+            - { label: 其他宠物 · 赤狐, value: fox }
+        - $formkit: radio
+          name: size
+          id: cat_cursor_size
+          label: 宠物大小
+          value: medium
+          options:
+            - { label: 小, value: small }
+            - { label: 中, value: medium }
+            - { label: 大, value: large }
+            - { label: 自定义, value: custom }
+        - $formkit: number
+          if: $get(cat_cursor_size).value === 'custom'
+          name: percent
+          label: 缩放比例（%）
+          help: 中号为 100%，可设置 60% 至 160%。
+          min: 60
+          max: 160
+          step: 1
+          value: 100
+        - $formkit: radio
+          name: pointer
+          label: 鼠标指针
+          value: native
+          options:
+            - { label: 保留原生指针, value: native }
+            - { label: 红点, value: dot }
+          help: 悬停链接、输入和选择文字时使用原生指针。
+    - group: motion
+      label: 互动与性能
+      formSchema:
+        - $formkit: switch
+          name: yarn
+          label: 拖动时推毛线球
+          help: 在页面空白处按住鼠标左键拖动。选字与拖动链接时保留网页原有操作。
+          value: true
+        - $formkit: number
+          name: sleep
+          label: 入睡等待时间（秒）
+          help: 停下后先坐下，等待指定秒数再开始趴下。填 0 使用原版节奏。
+          value: 0
+          min: 0
+          max: 300
+          step: 1
+        - $formkit: radio
+          name: fps
+          label: 活动帧率上限
+          value: "60"
+          options:
+            - { label: 30 FPS, value: "30" }
+            - { label: 60 FPS, value: "60" }
+            - { label: 120 FPS, value: "120" }
+          help: 实际帧率取决于设备和屏幕。宠物睡着后降低帧率，标签页隐藏时暂停。
+    - group: display
+      label: 显示范围
+      formSchema:
+        - $formkit: radio
+          id: cat_cursor_scope
+          name: scope
+          label: 生效页面
+          value: all
+          options:
+            - { label: 全部前台页面, value: all }
+            - { label: 仅首页, value: home }
+            - { label: 指定路径, value: paths }
+        - $formkit: textarea
+          if: $get(cat_cursor_scope).value === 'paths'
+          name: paths
+          label: 页面路径
+          help: 每行一个路径，如 /about 或 /archives/*。后者包含 /archives 及其下级页面。留空则不显示。
+          value: ""
+        - $formkit: switch
+          name: mobile
+          label: 触屏设备上显示
+          help: 轻点页面可唤出宠物。滑动滚屏与双指缩放保持正常。
+          value: false
+        - $formkit: switch
+          name: toggle
+          label: 允许访客暂停与恢复
+          help: 页面左下角显示猫爪按钮。访客的选择在当前标签页内有效。
+          value: true
