@@ -21,11 +21,14 @@ const assert = require('node:assert/strict');
     await p.mouse.move(550, 380);
     assert.equal(await host.getAttribute('data-state'), 'hidden');
     assert.equal(await button.getAttribute('aria-pressed'), 'true');
+    const nextCoat = await host.getAttribute('data-coat');
+    assert.notEqual(nextCoat, coat);
     await button.click();
     await p.mouse.move(580, 390);
-    assert.equal(await host.getAttribute('data-coat'), coat);
+    assert.equal(await host.getAttribute('data-coat'), nextCoat);
     await p.addScriptTag({ url: '/cursor.js' });
     assert.equal(await host.count(), 1);
+    assert.equal(await host.getAttribute('data-coat'), nextCoat);
     await host.evaluate((el) => el.remove());
     assert.equal(
       await p.evaluate(() => document.documentElement.classList.contains('halo-cat-laser')),

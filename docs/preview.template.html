@@ -75,7 +75,16 @@ small{color:var(--muted)}
         <button id="cats" aria-pressed="true" aria-controls="picker">猫咪<span>12</span></button>
         <button id="others" aria-pressed="false" aria-controls="picker">其他宠物<span>6</span></button>
       </div>
-      <small>点击爪印可以暂停和恢复动画</small>
+      <div class="tools">
+        <small id="hint">点击爪印可以暂停和恢复动画</small>
+        <select id="random" aria-label="随机范围">
+          <option value="">手动选择</option>
+          <option value="random">随机猫咪</option>
+          <option value="random-other">随机其他宠物</option>
+          <option value="random-all">随机全部宠物</option>
+        </select>
+        <button id="draw" hidden>换一只</button>
+      </div>
     </div>
     <div id="picker" role="group" aria-label="选择宠物"></div>
   </section>
@@ -86,49 +95,68 @@ small{color:var(--muted)}
 const list = {{PETS}};
 const $ = id => document.getElementById(id);
 let active = 1;
-function mount() {
+const last = { cats: active, others: list.findIndex(p=>p.id==='fox') };
+function showPet() {
+  const group=list[active].cat?'cats':'others';
+  last[group]=active;
+  for(const key of ['cats','others']) $(key).setAttribute('aria-pressed',String(group===key));
+  $('picker').classList.toggle('other',group==='others');
+  for(const [i,b] of [...$('picker').children].entries()) {
+    b.hidden=list[i].cat!==list[active].cat;
+    b.setAttribute('aria-pressed',String(i===active));
+  }
+  $('current').textContent = String(active+1).padStart(2,'0')+'  /  '+list[active].name;
+}
+function mount(draw=false) {
   document.getElementById('halo-cat-cursor')?.remove();
   document.getElementById('live')?.remove();
-  for(const [i,b] of [...$('picker').children].entries()) b.setAttribute('aria-pressed',String(i===active));
-  $('current').textContent = String(active+1).padStart(2,'0')+'  /  '+list[active].name;
-  if (document.activeElement===$('size')) $('size').blur();
+  const mode=$('random').value;
+  $('draw').hidden=!mode;
+  $('hint').textContent=mode?'刷新页面也会换一只':'点击爪印可以暂停和恢复动画';
+  if (document.activeElement?.tagName==='SELECT') document.activeElement.blur();
   queueMicrotask(()=>{
     const s = document.createElement('script');
     s.id='live';
-    s.dataset.coat=list[active].id;
+    s.dataset.coat=draw===true && mode ? mode : list[active].id;
     s.dataset.scale=$('size').value;
     s.dataset.reading=$('reading').getAttribute('aria-pressed');
     s.dataset.pointer=$('pointer').getAttribute('aria-pressed')==='true'?'dot':'native';
     s.dataset.mobile='true';
     s.textContent=$('cursor-source').textContent;
     document.body.append(s);
+    active=list.findIndex(p=>p.id===$('halo-cat-cursor').dataset.coat);
+    showPet();
     const r=$('play').getBoundingClientRect();
     $('play').dispatchEvent(new PointerEvent('pointermove',{pointerType:'mouse',isPrimary:true,bubbles:true,
         clientX:r.left+r.width*.5,clientY:r.top+r.height*.32}));
   });
 }
+function manual(i) {
+  if ($('random').value) {
+    $('random').value='';
+    history.replaceState(null,'','#');
+  }
+  active=i;
+  mount();
+}
 for(const [i,pet] of list.entries()){
   const b=document.createElement('button'), image=new Image();
   image.alt='';image.src=pet.icon;b.append(image,pet.name);
   b.hidden=!pet.cat;
-  b.onclick=()=>{active=i;mount()};
+  b.onclick=()=>manual(i);
   $('picker').append(b);
 }
-const last = { cats: active, others: list.findIndex(p=>p.id==='fox') };
 for(const key of ['cats','others']){
-  $(key).onclick=()=>{
-    const group=list[active].cat?'cats':'others';
-    if(group===key) return;
-    last[group]=active;
-    active=last[key];
-    $(group).setAttribute('aria-pressed','false');
-    $(key).setAttribute('aria-pressed','true');
-    $('picker').classList.toggle('other',key==='others');
-    for(const [i,b] of [...$('picker').children].entries()) b.hidden=list[i].cat!==(key==='cats');
-    mount();
-  };
+  $(key).onclick=()=>manual(last[key]);
 }
-$('size').onchange=mount;
+$('random').value=location.hash.slice(1);
+if (!$('random').value) $('random').value='';
+$('random').onchange=()=>{
+  history.replaceState(null,'','#'+$('random').value);
+  mount(true);
+};
+$('draw').onclick=()=>mount(true);
+$('size').onchange=()=>mount();
 $('reading').onclick=()=>{
   const enabled=$('reading').getAttribute('aria-pressed')!=='true';
   $('reading').setAttribute('aria-pressed',String(enabled));
@@ -150,6 +178,6 @@ $('pointer').onclick=()=>{
   $('pointer').textContent=dot?'原生指针':'红点指针';
   mount();
 };
-mount();
+mount(true);
 </script>
 </html>

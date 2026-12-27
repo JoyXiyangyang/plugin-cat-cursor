@@ -19,10 +19,22 @@ class CursorSettingsTest {
         assertFalse(config.matches("/uc/"));
         var attributes = config.attributes("1.0.0");
         assertEquals("black", attributes.get("data-coat"));
+        assertEquals("page", attributes.get("data-random-mode"));
         assertEquals("false", attributes.get("data-mobile"));
         assertEquals("1.0", attributes.get("data-scale"));
         assertEquals("true", attributes.get("data-toggle"));
         assertEquals("true", attributes.get("data-reading"));
+    }
+
+    @Test
+    void randomPetsChangeOnNavigationUnlessSessionModeIsSelected() {
+        var appearance = json.createObjectNode().put("coat", "random-all");
+        var config = new CursorSettings(Map.of("appearance", appearance));
+        assertEquals("page", config.attributes("1").get("data-random-mode"));
+        appearance.put("randomMode", "session");
+        assertEquals("session", config.attributes("1").get("data-random-mode"));
+        appearance.put("randomMode", "invalid");
+        assertEquals("page", config.attributes("1").get("data-random-mode"));
     }
 
     @Test

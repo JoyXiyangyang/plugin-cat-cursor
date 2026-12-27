@@ -3,15 +3,15 @@
   <h1>猫猫光标</h1>
   <p>给 Halo 博客添一只会追鼠标、推毛线球，玩累了还会趴下睡觉的小宠物。</p>
   <p>
-    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/tag/v1.2.0"><img alt="插件版本 1.2.0" src="https://github.com/user-attachments/assets/1760ee35-d979-4cf6-b09d-1c7997bcde83"></a>
+    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/tag/v1.3.0"><img alt="插件版本 1.3.0" src="https://github.com/user-attachments/assets/bd41d063-9c3c-4bf3-8092-7eaaaf14c743"></a>
     <a href="./src/main/resources/plugin.yaml"><img alt="Halo 2.27.0 及以上" src="https://github.com/user-attachments/assets/d8dc7f93-27f0-4e70-91b5-6a5c477aafdf"></a>
     <a href="./build.gradle"><img alt="Java 21" src="https://github.com/user-attachments/assets/2f3afecf-7ccd-493a-aa6e-bfeafca4e409"></a>
     <a href="./LICENSE"><img alt="MIT 许可" src="https://github.com/user-attachments/assets/cf89c1ef-6bb2-426e-bc3c-2126e8fb32c4"></a>
   </p>
   <p>
     <strong><a href="https://isaca.cc/">演示站 isaca.cc</a></strong> ·
-    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.2.0/cat-cursor-preview.html">下载互动预览</a> ·
-    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.2.0/plugin-cat-cursor-1.2.0.jar">下载 v1.2.0 安装包</a> ·
+    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.0/cat-cursor-preview.html">下载互动预览</a> ·
+    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.0/plugin-cat-cursor-1.3.0.jar">下载 v1.3.0 安装包</a> ·
     <a href="#安装与升级">安装与升级</a> ·
     <a href="#访客互动">访客互动</a> ·
     <a href="#后台设置">后台设置</a> ·
@@ -20,9 +20,11 @@
   </p>
 </div>
 
-你可以让一只黑猫守着首页，也可以从 **12 款猫咪和 6 款其他宠物** 中随机选一只陪访客读文章。访客在同一标签页翻篇、返回或刷新，遇到的还是刚才那一只。
+你可以让一只黑猫守着首页，也可以从 **12 款猫咪和 6 款其他宠物** 中随机选一只陪访客读文章。
 
-**[下载离线预览](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.2.0/cat-cursor-preview.html)**，用桌面浏览器打开 HTML 就能玩，无需安装 Halo。把鼠标停在示例文字上，宠物会走到段落旁边坐下。拖选几行文字，它会一直等到你取消选择。快速移到空白处点击，它会跑过来再挥爪。
+**v1.3.0 新增随机切换时机。** 选择随机模式后，每次刷新或进入新页面，都会换一只宠物。想让同一只宠物陪访客读完整个博客，也可以在后台选择「同一标签页保持不变」。
+
+**[下载离线预览](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.0/cat-cursor-preview.html)**，用桌面浏览器打开 HTML 就能玩，无需安装 Halo。选择「随机全部宠物」，刷新页面或点击「换一只」。把鼠标停在示例文字上，宠物会走到段落旁边坐下。快速移到空白处点击，它会跑过来再挥爪。
 
 ![离线预览实录，橘猫追着鼠标跑，伸爪推起毛线球，随后翻滚](https://github.com/user-attachments/assets/7acb2d22-5465-47dd-93f7-c20f639cdbfc)
 
@@ -43,7 +45,7 @@
 
 | 功能 | 可以做什么 |
 | --- | --- |
-| 宠物与随机 | 固定一只宠物，或从猫咪、其他宠物、全部宠物中随机选择。三个范围分别记住选择 |
+| 宠物与随机 | 固定一只宠物，或从猫咪、其他宠物、全部宠物中随机选择。可按页切换或在同一标签页保持不变 |
 | 鼠标互动 | 追逐、挥爪、推毛线球、翻滚、摇尾或转圈。停下后会坐下、趴下、睡觉 |
 | 阅读避让 | 悬停正文或拖选文字时，宠物会让到旁边等候。全部 18 款宠物都支持，可在后台关闭 |
 | 外观 | 调整宠物大小，保留原生指针或改用红点。悬停链接、输入和选字时保留网页原有操作 |
@@ -52,16 +54,16 @@
 
 ## 安装与升级
 
-适用于 **Halo 2.27.0 及以上的 2.x 版本**。使用 Halo 标准主题页面时，只需安装一个 JAR，无需修改主题或部署额外服务。各环境的实测结果见 [v1.2.0 验收记录](./docs/verification-1.2.0.md)。
+适用于 **Halo 2.27.0 及以上的 2.x 版本**。使用 Halo 标准主题页面时，只需安装一个 JAR，无需修改主题或部署额外服务。各环境的实测结果见 [v1.3.0 验收记录](./docs/verification-1.3.0.md)。
 
 ### 选择下载文件
 
-| [v1.2.0 发布文件](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/tag/v1.2.0) | 用途 |
+| [v1.3.0 发布文件](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/tag/v1.3.0) | 用途 |
 | --- | --- |
-| [plugin-cat-cursor-1.2.0.jar](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.2.0/plugin-cat-cursor-1.2.0.jar) | 安装或升级时，将这个文件上传到 Halo 控制台 |
-| [cat-cursor-preview.html](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.2.0/cat-cursor-preview.html) | 独立预览，下载后用浏览器打开。切换宠物、尺寸、指针、背景和阅读避让只影响预览 |
-| [plugin-cat-cursor-1.2.0.zip](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.2.0/plugin-cat-cursor-1.2.0.zip) | 完整包，包含插件、离线预览、源码、许可和文档。解压后在 `build/libs/` 找到 JAR |
-| [SHA256SUMS](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.2.0/SHA256SUMS) | 核对上面三个文件的 SHA-256 值 |
+| [plugin-cat-cursor-1.3.0.jar](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.0/plugin-cat-cursor-1.3.0.jar) | 安装或升级时，将这个文件上传到 Halo 控制台 |
+| [cat-cursor-preview.html](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.0/cat-cursor-preview.html) | 独立预览，下载后用浏览器打开。切换宠物、随机范围、尺寸、指针、背景和阅读避让只影响预览 |
+| [plugin-cat-cursor-1.3.0.zip](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.0/plugin-cat-cursor-1.3.0.zip) | 完整包，包含插件、离线预览、源码、许可和文档。解压后在 `build/libs/` 找到 JAR |
+| [SHA256SUMS](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.0/SHA256SUMS) | 核对上面三个文件的 SHA-256 值 |
 
 <details>
 <summary>如何验证安装包</summary>
@@ -69,11 +71,11 @@
 将 JAR 和 `SHA256SUMS` 放到同一目录，打开终端。Windows PowerShell 可执行下面的命令，将输出与清单中 JAR 对应的一行比较。
 
 ```powershell
-Get-FileHash .\plugin-cat-cursor-1.2.0.jar -Algorithm SHA256
+Get-FileHash .\plugin-cat-cursor-1.3.0.jar -Algorithm SHA256
 Get-Content .\SHA256SUMS
 ```
 
-Linux 可执行 `sha256sum -c --ignore-missing SHA256SUMS`，macOS 可执行 `shasum -a 256 plugin-cat-cursor-1.2.0.jar` 后比对清单。校验值不同请重新下载。
+Linux 可执行 `sha256sum -c --ignore-missing SHA256SUMS`，macOS 可执行 `shasum -a 256 plugin-cat-cursor-1.3.0.jar` 后比对清单。校验值不同请重新下载。
 
 </details>
 
@@ -85,7 +87,7 @@ Linux 可执行 `sha256sum -c --ignore-missing SHA256SUMS`，macOS 可执行 `sh
 
 ### 从旧版升级
 
-在已安装插件的升级入口上传新版 JAR，保留原有配置。v1.2.0 默认开启 **互动与性能 → 阅读时避让文字**。如果希望选字时暂时隐藏宠物，关闭该选项并保存即可。若仍看到旧选项，等插件启动完成后刷新控制台。
+在已安装插件的升级入口上传新版 JAR。**从 v1.2.0 升级时，已选的宠物或随机范围会保留。** 随机模式默认改为每次刷新或进入新页面时切换。要沿用旧规则，请在 **宠物外观 → 随机切换时机** 选择「同一标签页保持不变」并保存。若仍看到旧选项，等插件启动完成后刷新控制台。
 
 从 1.0.0 升级时，固定猫咪和「随机猫咪」的选择会保留。希望其他宠物也参与抽选时，请切换到「随机全部宠物」。
 
@@ -118,7 +120,12 @@ Linux 可执行 `sha256sum -c --ignore-missing SHA256SUMS`，macOS 可执行 `sh
 | 猫咪（12 款） | 黑猫、橘猫、白猫、狸花、奶牛、三花、英短蓝猫、美短银虎斑、暹罗猫、布偶猫、缅因猫、孟加拉豹猫 |
 | 其他宠物（6 款） | 棕色小狗、巴哥犬、腊肠犬、金丝熊、灰兔、赤狐 |
 
-选择「随机猫咪」「随机其他宠物」或「随机全部宠物」时，每款宠物在对应范围内等概率入选。三个范围分别记忆结果，切回之前的范围还能见到原来的宠物。改成固定造型后，刷新即使用指定的宠物。
+选择「随机猫咪」「随机其他宠物」或「随机全部宠物」后，后台会显示 **随机切换时机**。固定造型始终使用指定宠物。
+
+| 切换时机 | 访客看到的效果 |
+| --- | --- |
+| 每次刷新或进入新页面时切换（默认） | 刷新、翻页、前进或后退都会重新抽取。同一标签页内排除该范围的上一只，其余宠物等概率入选。页内目录跳转、滚动和暂停恢复不换宠物 |
+| 同一标签页保持不变 | 沿用 v1.2.0 的规则。每个随机范围在当前标签页首次抽取后保持不变 |
 
 **宠物大小** 可选小号 70%、中号 100%、大号 130%，也可以自定义为 60% 至 160%。**鼠标指针** 默认保留原样，选择「红点」可以让宠物追着红点跑。
 
@@ -152,7 +159,7 @@ Linux 可执行 `sha256sum -c --ignore-missing SHA256SUMS`，macOS 可执行 `sh
 
 编辑表单或打开受支持的灯箱时，宠物会暂时隐藏。系统开启「减少动态效果」时，动画默认暂停。
 
-插件通过当前站点的 `sessionStorage` 保存随机结果和暂停偏好。同一标签页的刷新、翻页、前进和后退都会保留选择。新会话重新抽取，可能恰好抽中同一只。复制标签页或恢复浏览器会话时，浏览器可能沿用旧选择。禁用站点存储后，刷新可能丢失这些偏好。
+插件通过当前站点的 `sessionStorage` 分别记录三个随机范围的上一次抽取结果和访客的暂停偏好。独立标签页之间可能抽到相同的宠物。禁用站点存储后仍会随机抽取，但刷新时可能重复，暂停偏好也可能丢失。
 
 ## 常见问题
 
@@ -160,7 +167,7 @@ Linux 可执行 `sha256sum -c --ignore-missing SHA256SUMS`，macOS 可执行 `sh
 | --- | --- |
 | 启用后看不到宠物 | 在博客前台移动鼠标，检查生效路径、触屏开关和系统减少动效设置。若左下角爪印有斜线，点击恢复 |
 | 预览里是橘猫，博客里是黑猫 | 离线预览默认展示大号橘猫，插件默认是中号黑猫。请在 Halo 后台保存正式配置 |
-| 刷新后随机宠物没变 | 同一标签页会记住抽取结果。可用新的独立浏览会话测试随机选择 |
+| 刷新后随机宠物没变 | 确认插件为 v1.3.0 或更高版本，在「宠物外观」选择随机范围和「每次刷新或进入新页面时切换」。检查浏览器是否允许站点存储，升级后刷新页面缓存 |
 | 拖不出毛线球 | 检查后台开关，从页面空白处开始拖动，避开链接、按钮、输入框、图片拖放和文字选区 |
 | 主题页面没有加载脚本 | 检查主题是否使用 Halo 的标准 Head 扩展点，以及 `/plugins/plugin-cat-cursor/assets/cat-cursor.js` 是否可访问。独立静态页面需要单独适配 |
 | 红点变成十字或切换文章后效果异常 | 检查内容安全策略、浏览器扩展、页面缓存和主题局部导航。部分主题的灯箱或左下角悬浮按钮需要单独验证 |
@@ -172,12 +179,12 @@ Linux 可执行 `sha256sum -c --ignore-missing SHA256SUMS`，macOS 可执行 `sh
 准备 JDK 21，将 `JAVA_HOME` 指向该 JDK。项目包含 Gradle Wrapper 9.4.0。首次构建会下载依赖，构建 JAR 无需 Node.js。
 
 ```bash
-git clone --branch v1.2.0 https://github.com/JoyXiyangyang/plugin-cat-cursor.git
+git clone --branch v1.3.0 https://github.com/JoyXiyangyang/plugin-cat-cursor.git
 cd plugin-cat-cursor
 ./gradlew build
 ```
 
-Windows PowerShell 将最后一行换成 `.\gradlew.bat build`。生成的插件位于 `build/libs/plugin-cat-cursor-1.2.0.jar`。
+Windows PowerShell 将最后一行换成 `.\gradlew.bat build`。生成的插件位于 `build/libs/plugin-cat-cursor-1.3.0.jar`。
 
 ### 运行互动测试
 
@@ -197,7 +204,7 @@ macOS 和 Linux 使用 `export CHROMIUM_PATH="/实际路径/浏览器可执行�
 | [src/main/resources](./src/main/resources/) | 插件声明、图标、[后台设置](./src/main/resources/extensions/settings.yaml)和静态资源路由 |
 | [src/main/frontend](./src/main/frontend/) | 宠物造型、指针事件、毛线球、动画调度和访客偏好 |
 | [src/test/java](./src/test/java/) 与 [tests](./tests/) | Java 设置测试和浏览器互动测试 |
-| [docs](./docs/) | 预览模板、外观图和[验收记录](./docs/verification-1.2.0.md) |
+| [docs](./docs/) | 预览模板、外观图和[验收记录](./docs/verification-1.3.0.md) |
 
 ## 反馈与贡献
 

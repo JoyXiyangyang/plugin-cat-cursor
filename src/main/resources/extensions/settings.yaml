@@ -9,8 +9,9 @@ spec:
       formSchema:
         - $formkit: select
           name: coat
+          id: cat_cursor_coat
           label: 选择宠物
-          help: 选择随机时，访客在同一标签页刷新和切换文章都会保留同一只宠物。
+          help: 选择一只固定宠物，或选择随机范围并设置切换时机。
           value: black
           options:
             - { label: 随机猫咪（12 款）, value: random }
@@ -34,6 +35,15 @@ spec:
             - { label: 其他宠物 · 金丝熊, value: hamster }
             - { label: 其他宠物 · 灰兔, value: rabbit }
             - { label: 其他宠物 · 赤狐, value: fox }
+        - $formkit: radio
+          name: randomMode
+          if: $get(cat_cursor_coat).value === 'random' || $get(cat_cursor_coat).value === 'random-other' || $get(cat_cursor_coat).value === 'random-all'
+          label: 随机切换时机
+          value: page
+          options:
+            - { label: 每次刷新或进入新页面时切换, value: page }
+            - { label: 同一标签页保持不变, value: session }
+          help: 每次切换时，会从所选范围内排除上一只宠物再随机抽取。
         - $formkit: radio
           name: size
           id: cat_cursor_size

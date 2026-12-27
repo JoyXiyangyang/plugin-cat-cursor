@@ -94,6 +94,9 @@ record CursorSettings(Map<String, JsonNode> groups) {
                 Map.entry("src", "/plugins/plugin-cat-cursor/assets/cat-cursor.js?v=" + version),
                 Map.entry("defer", "defer"),
                 Map.entry("data-coat", COATS.contains(coat) ? coat : "black"),
+                Map.entry(
+                        "data-random-mode",
+                        "session".equals(value("appearance", "randomMode", "page")) ? "session" : "page"),
                 Map.entry("data-scale", Double.toString(size / 100.0)),
                 Map.entry("data-pointer", "dot".equals(value("appearance", "pointer", "native")) ? "dot" : "native"),
                 Map.entry("data-fps", Set.of("30", "60", "120").contains(fps) ? fps : "60"),

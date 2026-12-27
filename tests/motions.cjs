@@ -27,8 +27,9 @@ const fs = require('node:fs');
       };
     });
     const form = fs.readFileSync('src/main/resources/extensions/settings.yaml', 'utf8');
-    const ids = [...form.split('name: size')[0].matchAll(/, value: (\w+) }/g)]
-      .map((m) => m[1]).filter((name) => name !== 'random');
+    const options = form.split('name: coat')[1].split('- $formkit:')[0];
+    const ids = [...options.matchAll(/, value: ([\w-]+) }/g)]
+      .map((m) => m[1]).filter((name) => !name.startsWith('random'));
     assert.equal(ids.length, 18);
     for (const [index, id] of ids.entries()) {
       await page.unrouteAll();

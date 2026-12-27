@@ -26,30 +26,34 @@ function saveSession(key, value) {
     /* Storage blocked. Retain the current page's in-memory selection. */
   }
 }
-function selectCoat(choice) {
-  // Preserve v1.0's cat-only key. Switching pools must not replace its selection.
-  const pools = new Map([
-    ['random', ['coat', catIds]],
-    ['random-other', ['coat.other', otherIds]],
-    ['random-all', ['coat.all', coatIds]],
-  ]);
-  if (!pools.has(choice)) return coatIds.includes(choice) ? choice : 'black';
-  const [key, ids] = pools.get(choice);
-  const saved = readSession(key);
-  if (ids.includes(saved)) return saved;
-  const id = ids[Math.floor(Math.random() * ids.length)];
+// The existing per-pool keys now hold the last draw, also across an upgrade.
+const pool = new Map([
+  ['random', ['coat', catIds]],
+  ['random-other', ['coat.other', otherIds]],
+  ['random-all', ['coat.all', coatIds]],
+]).get(options.coat);
+const changeOnPage = pool && options.randomMode !== 'session';
+function chooseCoat() {
+  if (!pool) return coatIds.includes(options.coat) ? options.coat : 'black';
+  const [key, ids] = pool;
+  const last = readSession(key) ?? host.dataset.coat;
+  if (!changeOnPage && ids.includes(last)) return last;
+  const candidates = ids.filter((id) => id !== last);
+  const id = candidates[Math.floor(Math.random() * candidates.length)];
   saveSession(key, id);
   return id;
 }
-const coat = selectCoat(options.coat);
-selectPet(coat);
+function applyCoat() {
+  host.dataset.coat = chooseCoat();
+  selectPet(host.dataset.coat);
+}
 const scale = Number(options.scale) || 1;
 const fps = Number(options.fps) || 60;
 if (Number(options.sleep) > 0) CatController.TUNE.sleepAfter = Number(options.sleep);
 
 const host = document.createElement('div');
 host.id = 'halo-cat-cursor';
-host.dataset.coat = coat;
+applyCoat();
 host.style.cssText =
   'position:fixed;inset:0;pointer-events:none;z-index:2147483000;overflow:hidden;';
 const root = host.attachShadow({ mode: 'open' });
@@ -351,8 +355,29 @@ listen(window, 'wheel', (event) => {
   if (host.dataset.state === 'sleep') nextDraw = performance.now();
 });
 listen(window, 'pagehide', (event) => (event.persisted ? stop() : destroy()));
+// A restored document keeps its original script. Partial navigation can also
+// keep this instance alive. Ignore anchor jumps and same-URL history updates.
+const pageKey = () => location.pathname + location.search;
+let currentPage = pageKey();
+function onPageChange() {
+  if (!changeOnPage || !host.isConnected || currentPage === pageKey()) return;
+  currentPage = pageKey();
+  stop();
+  applyCoat();
+}
+if (changeOnPage) {
+  listen(window, 'pageshow', (event) => {
+    if (!event.persisted) return;
+    currentPage = pageKey();
+    stop();
+    applyCoat();
+  });
+  if (window.navigation) listen(window.navigation, 'currententrychange', onPageChange);
+  else listen(window, 'popstate', onPageChange);
+}
 const observer = new MutationObserver((changes) => {
   if (!host.isConnected) return destroy();
+  if (changeOnPage && !window.navigation) onPageChange();
   if (
     !modalOpen &&
     !changes.some((change) =>

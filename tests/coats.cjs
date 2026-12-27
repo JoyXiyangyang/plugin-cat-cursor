@@ -195,9 +195,31 @@ const assert = require('node:assert/strict');
     assert.equal(await page.locator('#live').getAttribute('data-reading'), 'false');
     await page.locator('#reading').click();
     assert.equal(await page.locator('#live').getAttribute('data-reading'), 'true');
+    const random = page.locator('#random');
+    const active = () => page.locator('#halo-cat-cursor').getAttribute('data-coat');
+    for (const mode of ['random', 'random-other', 'random-all']) {
+      const pool = result.icons.filter((pet) => mode === 'random-all' || pet.cat === (mode === 'random'));
+      await random.selectOption(mode);
+      const first = await active();
+      assert(pool.some((pet) => pet.id === first));
+      await page.reload();
+      assert.equal(await random.inputValue(), mode);
+      const next = await active();
+      assert.notEqual(next, first);
+      assert(pool.some((pet) => pet.id === next));
+      await page.locator('#theme').click();
+      assert.equal(await active(), next);
+      await page.locator('#draw').click();
+      const drawn = await active();
+      const current = pool.find((pet) => pet.id === drawn);
+      assert(current && current.id !== next);
+      assert.equal(await page.locator('#picker button[aria-pressed=true]:visible').innerText(), current.name);
+    }
     await page.setViewportSize({ width: 390, height: 844 });
+    assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
     for (const group of ['cats', 'others']) {
       await page.locator('#' + group).click();
+      assert.equal(await random.inputValue(), '');
       assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
     }
     assert.deepEqual(errors, []);
