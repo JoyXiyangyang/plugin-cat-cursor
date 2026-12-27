@@ -3,15 +3,15 @@
   <h1>猫猫光标</h1>
   <p>给 Halo 博客添一只会追鼠标、推毛线球，玩累了还会趴下睡觉的小宠物。</p>
   <p>
-    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/tag/v1.3.0"><img alt="插件版本 1.3.0" src="https://github.com/user-attachments/assets/bd41d063-9c3c-4bf3-8092-7eaaaf14c743"></a>
+    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/tag/v1.3.1"><img alt="插件版本 1.3.1" src="https://github.com/user-attachments/assets/3571078d-e2b7-485a-9123-34af93671b52"></a>
     <a href="./src/main/resources/plugin.yaml"><img alt="Halo 2.27.0 及以上" src="https://github.com/user-attachments/assets/d8dc7f93-27f0-4e70-91b5-6a5c477aafdf"></a>
     <a href="./build.gradle"><img alt="Java 21" src="https://github.com/user-attachments/assets/2f3afecf-7ccd-493a-aa6e-bfeafca4e409"></a>
     <a href="./LICENSE"><img alt="MIT 许可" src="https://github.com/user-attachments/assets/cf89c1ef-6bb2-426e-bc3c-2126e8fb32c4"></a>
   </p>
   <p>
     <strong><a href="https://isaca.cc/">演示站 isaca.cc</a></strong> ·
-    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.0/cat-cursor-preview.html">下载互动预览</a> ·
-    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.0/plugin-cat-cursor-1.3.0.jar">下载 v1.3.0 安装包</a> ·
+    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.1/cat-cursor-preview.html">下载互动预览</a> ·
+    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.1/plugin-cat-cursor-1.3.1.jar">下载 v1.3.1 安装包</a> ·
     <a href="#安装与升级">安装与升级</a> ·
     <a href="#访客互动">访客互动</a> ·
     <a href="#后台设置">后台设置</a> ·
@@ -22,9 +22,9 @@
 
 你可以让一只黑猫守着首页，也可以从 **12 款猫咪和 6 款其他宠物** 中随机选一只陪访客读文章。
 
-**v1.3.0 新增随机切换时机。** 选择随机模式后，每次刷新或进入新页面，都会换一只宠物。想让同一只宠物陪访客读完整个博客，也可以在后台选择「同一标签页保持不变」。
+**v1.3.1 修复了宠物转身、跑动和抬爪时出现的杂线。** 这次保留了黑猫原来的样子，为其余 17 款宠物调整了明暗和花纹遮挡，也修复了灰兔切换动作时耳尖抖动的问题。
 
-**[下载离线预览](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.0/cat-cursor-preview.html)**，用桌面浏览器打开 HTML 就能玩，无需安装 Halo。选择「随机全部宠物」，刷新页面或点击「换一只」。把鼠标停在示例文字上，宠物会走到段落旁边坐下。快速移到空白处点击，它会跑过来再挥爪。
+**[下载离线预览](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.1/cat-cursor-preview.html)**，用桌面浏览器打开 HTML 就能玩，无需安装 Halo。选择「随机全部宠物」，刷新页面或点击「换一只」。把鼠标停在示例文字上，宠物会走到段落旁边坐下。快速移到空白处点击，它会跑过来再挥爪。
 
 ![离线预览实录，橘猫追着鼠标跑，伸爪推起毛线球，随后翻滚](https://github.com/user-attachments/assets/7acb2d22-5465-47dd-93f7-c20f639cdbfc)
 
@@ -37,7 +37,7 @@
 
 #### 全部宠物
 
-![12 款猫咪和 6 款其他宠物的正面站姿与侧面走姿](https://github.com/user-attachments/assets/b65a35ef-b443-4148-b17e-4143f83cc3f5)
+![12 款猫咪和 6 款其他宠物的正面站姿与侧面走姿](https://github.com/user-attachments/assets/d147b4de-98c3-4d6b-9d16-1c1b14924349)
 
 </details>
 
@@ -54,16 +54,16 @@
 
 ## 安装与升级
 
-适用于 **Halo 2.27.0 及以上的 2.x 版本**。使用 Halo 标准主题页面时，只需安装一个 JAR，无需修改主题或部署额外服务。各环境的实测结果见 [v1.3.0 验收记录](./docs/verification-1.3.0.md)。
+适用于 **Halo 2.27.0 及以上的 2.x 版本**。使用 Halo 标准主题页面时，只需安装一个 JAR，无需修改主题或部署额外服务。各环境的实测结果见 [v1.3.1 验收记录](./docs/verification-1.3.1.md)。
 
 ### 选择下载文件
 
-| [v1.3.0 发布文件](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/tag/v1.3.0) | 用途 |
+| [v1.3.1 发布文件](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/tag/v1.3.1) | 用途 |
 | --- | --- |
-| [plugin-cat-cursor-1.3.0.jar](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.0/plugin-cat-cursor-1.3.0.jar) | 安装或升级时，将这个文件上传到 Halo 控制台 |
-| [cat-cursor-preview.html](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.0/cat-cursor-preview.html) | 独立预览，下载后用浏览器打开。切换宠物、随机范围、尺寸、指针、背景和阅读避让只影响预览 |
-| [plugin-cat-cursor-1.3.0.zip](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.0/plugin-cat-cursor-1.3.0.zip) | 完整包，包含插件、离线预览、源码、许可和文档。解压后在 `build/libs/` 找到 JAR |
-| [SHA256SUMS](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.0/SHA256SUMS) | 核对上面三个文件的 SHA-256 值 |
+| [plugin-cat-cursor-1.3.1.jar](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.1/plugin-cat-cursor-1.3.1.jar) | 安装或升级时，将这个文件上传到 Halo 控制台 |
+| [cat-cursor-preview.html](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.1/cat-cursor-preview.html) | 独立预览，下载后用浏览器打开。切换宠物、随机范围、尺寸、指针、背景和阅读避让只影响预览 |
+| [plugin-cat-cursor-1.3.1.zip](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.1/plugin-cat-cursor-1.3.1.zip) | 完整包，包含插件、离线预览、源码、许可和文档。解压后在 `build/libs/` 找到 JAR |
+| [SHA256SUMS](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.3.1/SHA256SUMS) | 核对上面三个文件的 SHA-256 值 |
 
 <details>
 <summary>如何验证安装包</summary>
@@ -71,11 +71,11 @@
 将 JAR 和 `SHA256SUMS` 放到同一目录，打开终端。Windows PowerShell 可执行下面的命令，将输出与清单中 JAR 对应的一行比较。
 
 ```powershell
-Get-FileHash .\plugin-cat-cursor-1.3.0.jar -Algorithm SHA256
+Get-FileHash .\plugin-cat-cursor-1.3.1.jar -Algorithm SHA256
 Get-Content .\SHA256SUMS
 ```
 
-Linux 可执行 `sha256sum -c --ignore-missing SHA256SUMS`，macOS 可执行 `shasum -a 256 plugin-cat-cursor-1.3.0.jar` 后比对清单。校验值不同请重新下载。
+Linux 可执行 `sha256sum -c --ignore-missing SHA256SUMS`，macOS 可执行 `shasum -a 256 plugin-cat-cursor-1.3.1.jar` 后比对清单。校验值不同请重新下载。
 
 </details>
 
@@ -87,7 +87,9 @@ Linux 可执行 `sha256sum -c --ignore-missing SHA256SUMS`，macOS 可执行 `sh
 
 ### 从旧版升级
 
-在已安装插件的升级入口上传新版 JAR。**从 v1.2.0 升级时，已选的宠物或随机范围会保留。** 随机模式默认改为每次刷新或进入新页面时切换。要沿用旧规则，请在 **宠物外观 → 随机切换时机** 选择「同一标签页保持不变」并保存。若仍看到旧选项，等插件启动完成后刷新控制台。
+在已安装插件的升级入口上传新版 JAR。**从 v1.3.0 升级时，宠物、随机范围和切换时机都沿用原有设置。** 升级后请刷新前台页面。
+
+从 v1.2.0 升级时，已选的宠物或随机范围会保留。随机模式默认改为每次刷新或进入新页面时切换。要沿用旧规则，请在 **宠物外观 → 随机切换时机** 选择「同一标签页保持不变」并保存。若仍看到旧选项，等插件启动完成后刷新控制台。
 
 从 1.0.0 升级时，固定猫咪和「随机猫咪」的选择会保留。希望其他宠物也参与抽选时，请切换到「随机全部宠物」。
 
@@ -179,12 +181,12 @@ Linux 可执行 `sha256sum -c --ignore-missing SHA256SUMS`，macOS 可执行 `sh
 准备 JDK 21，将 `JAVA_HOME` 指向该 JDK。项目包含 Gradle Wrapper 9.4.0。首次构建会下载依赖，构建 JAR 无需 Node.js。
 
 ```bash
-git clone --branch v1.3.0 https://github.com/JoyXiyangyang/plugin-cat-cursor.git
+git clone --branch v1.3.1 https://github.com/JoyXiyangyang/plugin-cat-cursor.git
 cd plugin-cat-cursor
 ./gradlew build
 ```
 
-Windows PowerShell 将最后一行换成 `.\gradlew.bat build`。生成的插件位于 `build/libs/plugin-cat-cursor-1.3.0.jar`。
+Windows PowerShell 将最后一行换成 `.\gradlew.bat build`。生成的插件位于 `build/libs/plugin-cat-cursor-1.3.1.jar`。
 
 ### 运行互动测试
 
@@ -202,9 +204,9 @@ macOS 和 Linux 使用 `export CHROMIUM_PATH="/实际路径/浏览器可执行�
 | --- | --- |
 | [src/main/java](./src/main/java/local/halo/catcursor/) | 读取并校验设置，匹配页面路径，通过 Halo 主题扩展点加载脚本 |
 | [src/main/resources](./src/main/resources/) | 插件声明、图标、[后台设置](./src/main/resources/extensions/settings.yaml)和静态资源路由 |
-| [src/main/frontend](./src/main/frontend/) | 宠物造型、指针事件、毛线球、动画调度和访客偏好 |
+| [src/main/frontend](./src/main/frontend/) | 宠物造型与绘制、指针事件、毛线球、动画调度和访客偏好 |
 | [src/test/java](./src/test/java/) 与 [tests](./tests/) | Java 设置测试和浏览器互动测试 |
-| [docs](./docs/) | 预览模板、外观图和[验收记录](./docs/verification-1.3.0.md) |
+| [docs](./docs/) | 预览模板、外观图和[验收记录](./docs/verification-1.3.1.md) |
 
 ## 反馈与贡献
 

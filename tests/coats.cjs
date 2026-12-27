@@ -14,10 +14,65 @@ const assert = require('node:assert/strict');
     await page.addScriptTag({
       content:
         code.slice(0, before) +
-        'window.renderTest={CatRig,clips:engine.CatClips.clips,coatIds,catIds,selectPet};})();',
+        'window.renderTest={CatRig,drawPet,clips:engine.CatClips.clips,coatIds,catIds,selectPet};})();',
     });
+    // Compare with the engine's separate rim pass switched off. Checking the
+    // palette alone would also flag intentional marks such as the pug's curl.
+    const checks = await page.evaluate(() => {
+      const { CatRig, drawPet, clips, coatIds, selectPet } = window.renderTest;
+      const c = document.createElement('canvas');
+      c.width = c.height = 440;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      let count = 0;
+      for (const id of coatIds) {
+        selectPet(id);
+        for (const [action, yaw, scale] of [
+          ['idle', 0.1, 0.7],
+          ['run', -1.3, 1.6],
+          ['walk', 2.7, 1.3],
+          ['sleep', -0.75, 1],
+        ]) {
+          const options = { x: 220, y: 260, scale, fx: false, shadow: false };
+          function pixels(draw) {
+            const pose = clips[action].pose(0.36);
+            pose.root.yaw += yaw;
+            ctx.clearRect(0, 0, c.width, c.height);
+            draw(ctx, pose, options);
+            return new Uint32Array(ctx.getImageData(0, 0, c.width, c.height).data.buffer);
+          }
+          const actual = pixels(drawPet);
+          const reference = pixels((ctx, pose, options) =>
+            CatRig.draw(ctx, pose, { ...options, rim: id === 'black' }),
+          );
+          if (actual.some((pixel, i) => pixel !== reference[i]))
+            throw Error('unexpected internal contour ' + [id, action, scale]);
+          count++;
+        }
+      }
+      // At high DPI the old face decal left a thin brown wedge below the
+      // far ear. Inspect the same cheek relative to the moving head.
+      selectPet('siamese');
+      function darkCheekPixels(yaw) {
+        const pose = clips.idle.pose(0.36);
+        pose.root.yaw += yaw;
+        ctx.clearRect(0, 0, c.width, c.height);
+        const scale = 1.6 * 2;
+        const bones = drawPet(ctx, pose, { x: 220, y: 284, scale, fx: false, shadow: false });
+        const head = CatRig.project(bones.head);
+        const { data } = ctx.getImageData(220 + head.x * scale, 284 + head.y * scale, 90, 30);
+        let dark = 0;
+        for (let i = 0; i < data.length; i += 4)
+          if (data[i + 3] > 200 && data[i] < 130) dark++;
+        return dark;
+      }
+      if (darkCheekPixels(0.1) < 1000 || darkCheekPixels(2.1) > 3)
+        throw Error('Siamese mask missing or leaking onto the back of the head');
+      return count;
+    });
+    assert.equal(checks, 18 * 4);
+    console.log('PASS', checks, 'internal contour checks and Siamese mask occlusion');
     const result = await page.evaluate(() => {
-      const { CatRig, clips, coatIds, catIds, selectPet } = window.renderTest;
+      const { drawPet, clips, coatIds, catIds, selectPet } = window.renderTest;
       const names = [
         '黑猫',
         '橘猫',
@@ -83,7 +138,7 @@ const assert = require('node:assert/strict');
           pose.tail.ground = 0;
         }
         ctx.clearRect(0, 0, 440, 440);
-        CatRig.draw(ctx, pose, { x: 220, y: 260, scale, fx: false });
+        drawPet(ctx, pose, { x: 220, y: 260, scale, fx: false });
       }
       const icons = [];
       const icon = document.createElement('canvas');

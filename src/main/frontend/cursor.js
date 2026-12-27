@@ -192,7 +192,7 @@ function tick(now) {
     const x = Math.round(p.x) - catLayer.half;
     const y = Math.round(p.y) - catLayer.half - Math.round(40 * scale);
     catLayer.place(x, y);
-    CatRig.draw(catLayer.ctx, p.pose, {
+    drawPet(catLayer.ctx, p.pose, {
       x: p.x - x,
       y: p.y - y,
       scale: p.scale,
