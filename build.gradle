@@ -48,6 +48,7 @@ def bundle = tasks.register('bundleCursor') {
             source('src/main/frontend/coats.js'),
             source('src/main/frontend/fox.js'),
             source('src/main/frontend/yarn-layer.js'),
+            source('src/main/frontend/reading.js'),
             source('src/main/frontend/cursor.js'),
             '})();'
         ]

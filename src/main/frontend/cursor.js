@@ -8,6 +8,7 @@ if (
 )
   return;
 const canToggle = options.toggle !== 'false';
+const readingEnabled = options.reading !== 'false';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 if (!canToggle && reduce.matches) return;
 
@@ -81,6 +82,7 @@ function layer() {
 }
 
 const catLayer = layer();
+catLayer.canvas.style.transition = 'opacity 180ms ease';
 const ball = yarnLayer(layer(), scale);
 document.body.append(host);
 const cursorStyle = document.createElement('style');
@@ -102,7 +104,7 @@ if (options.pointer === 'dot') {
 const controls = new AbortController();
 const listen = (target, type, fn) =>
   target.addEventListener(type, fn, { capture: true, passive: true, signal: controls.signal });
-let cat, frame, last, nextDraw, drag, previous, tap;
+let cat, frame, last, nextDraw, drag, previous, tap, reader, pendingPaw;
 const savedPause = canToggle ? readSession('paused') : null;
 let paused = savedPause === null ? reduce.matches : savedPause === 'true';
 const interactive =
@@ -119,7 +121,9 @@ function laser(show) {
 }
 function stop() {
   cancelAnimationFrame(frame);
-  frame = cat = drag = previous = tap = null;
+  frame = cat = drag = previous = tap = reader = pendingPaw = null;
+  delete host.dataset.reading;
+  catLayer.canvas.style.opacity = '';
   ball.reset();
   catLayer.canvas.hidden = true;
   laser(false);
@@ -132,14 +136,26 @@ function destroy() {
   cursorStyle.remove();
   host.remove();
 }
-function avoid(leavingEditor = false) {
+function avoid(leavingEditor = false, allowSelection = false) {
   return (
     paused ||
     document.hidden ||
     (!leavingEditor && document.activeElement?.matches(editing)) ||
-    window.getSelection()?.isCollapsed === false ||
+    (!allowSelection && window.getSelection()?.isCollapsed === false) ||
     modalOpen
   );
+}
+function changeReading(mode, dim) {
+  previous = drag = pendingPaw = null;
+  if (mode) {
+    host.dataset.reading = mode;
+    cat.drop();
+    ball.reset();
+    laser(false);
+  } else {
+    delete host.dataset.reading;
+  }
+  catLayer.canvas.style.opacity = dim ? '0.16' : '';
 }
 function start(x, y, now) {
   if (cat) return;
@@ -159,7 +175,13 @@ function tick(now) {
   try {
     const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
     last = now;
+    reader?.advance(now, dt);
+    if (pendingPaw && !reader?.returnPoint) {
+      cat.press(pendingPaw);
+      pendingPaw = null;
+    }
     const p = cat.update(dt, now);
+    reader?.pose(p, dt);
     if (host.dataset.state !== p.state) host.dataset.state = p.state;
     const interval = 1000 / (p.state === 'sleep' ? 10 : fps);
     nextDraw = Math.max(nextDraw + interval, now + interval * 0.5);
@@ -186,26 +208,41 @@ function finishDrag() {
 function pointer(event) {
   if (event.pointerType === 'touch' || !event.isPrimary || paused) return;
   const target = event.target;
-  if (target === host || target.closest?.(editing) || avoid(event.type === 'pointerdown'))
+  if (
+    target === host ||
+    target.closest?.(editing) ||
+    avoid(event.type === 'pointerdown', readingEnabled)
+  )
     return stop();
   const { clientX: x, clientY: y } = event;
   const now = performance.now();
   start(x, y, now);
-  if (!previous || previous.x !== x || previous.y !== y) {
+  if (readingEnabled && !reader) reader = readingMotion(cat, scale, interactive, changeReading);
+  if (reader?.pointer(event, now, drag)) {
+    laser(false);
+    return;
+  }
+  const returning = reader?.returnPoint;
+  if (!returning && (!previous || previous.x !== x || previous.y !== y)) {
     previous = { x, y };
     cat.pointerMove(x, y, now);
     if (host.dataset.state === 'sleep') nextDraw = Math.min(nextDraw, now);
   }
   if (event.type === 'pointerdown') {
-    if (event.button >= 0 && event.button <= 2)
-      cat.press(['left', 'both', 'right'][event.button], x, y, now);
+    if (event.button >= 0 && event.button <= 2) {
+      const paw = ['left', 'both', 'right'][event.button];
+      // press(paw, x, y) also moves the controller. Finish the run first.
+      if (returning) pendingPaw = paw;
+      else cat.press(paw, x, y, now);
+    }
     if (host.dataset.state === 'sleep') nextDraw = Math.min(nextDraw, now);
     if (options.yarn !== 'false' && event.button === 0 && !target.closest?.(interactive))
       drag = { x, y };
   } else if (!(event.buttons & 1)) {
     if (drag) finishDrag();
   } else if (drag && !ball.held && Math.hypot(x - drag.x, y - drag.y) > 5) {
-    ball.begin(cat, x, y);
+    pendingPaw = null;
+    ball.begin(cat, returning?.x ?? x, returning?.y ?? y);
   }
   laser(!ball.held && !target.closest?.(interactive));
 }
@@ -298,13 +335,17 @@ listen(document.documentElement, 'pointerleave', (event) => {
 });
 listen(document, 'visibilitychange', stop);
 listen(document, 'selectionchange', () => {
-  if (!window.getSelection()?.isCollapsed) stop();
+  if (reader) reader.invalidate();
+  else if (window.getSelection()?.isCollapsed === false) stop();
+});
+listen(document, 'scroll', () => {
+  if (reader && !drag) reader.invalidate(true);
 });
 listen(document, 'focusin', (event) => {
   if (event.target.matches?.(editing)) stop();
 });
 listen(window, 'wheel', (event) => {
-  if (!cat || event.ctrlKey || avoid()) return;
+  if (!cat || reader?.active || event.ctrlKey || avoid()) return;
   const factor = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
   cat.scroll(event.deltaX * factor, event.deltaY * factor, performance.now());
   if (host.dataset.state === 'sleep') nextDraw = performance.now();

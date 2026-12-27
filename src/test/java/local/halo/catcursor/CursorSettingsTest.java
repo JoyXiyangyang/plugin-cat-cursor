@@ -22,6 +22,17 @@ class CursorSettingsTest {
         assertEquals("false", attributes.get("data-mobile"));
         assertEquals("1.0", attributes.get("data-scale"));
         assertEquals("true", attributes.get("data-toggle"));
+        assertEquals("true", attributes.get("data-reading"));
+    }
+
+    @Test
+    void readingAvoidanceCanBeDisabledIndependentlyOfYarn() {
+        var motion = json.createObjectNode().put("reading", false);
+        var config = new CursorSettings(Map.of("motion", motion));
+        assertEquals("false", config.attributes("1").get("data-reading"));
+        assertEquals("true", config.attributes("1").get("data-yarn"));
+        motion.put("reading", "invalid");
+        assertEquals("true", config.attributes("1").get("data-reading"));
     }
 
     @Test

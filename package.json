@@ -2,7 +2,7 @@
   "name": "plugin-cat-cursor-checks",
   "private": true,
   "scripts": {
-    "test": "node tests/interaction.cjs && node tests/choices.cjs && node tests/preferences.cjs && node tests/motions.cjs && node tests/coats.cjs"
+    "test": "node tests/interaction.cjs && node tests/reading.cjs && node tests/choices.cjs && node tests/preferences.cjs && node tests/motions.cjs && node tests/coats.cjs"
   },
   "devDependencies": {
     "playwright-core": "1.58.2"

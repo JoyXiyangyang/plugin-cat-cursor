@@ -33,7 +33,7 @@ const fs = require('node:fs');
     for (const [index, id] of ids.entries()) {
       await page.unrouteAll();
       await mock(page, 'data-coat="' + id + '" data-scale="' + (index % 2 ? 1.6 : 0.6) + '"');
-      const result = await page.evaluate(() => {
+      const result = await page.evaluate((index) => {
         const host = document.getElementById('halo-cat-cursor');
         const ball = host.shadowRoot.querySelectorAll('canvas')[1];
         const states = new Set();
@@ -80,15 +80,86 @@ const fs = require('node:fs');
               pointer(480 + length * (stroke % 2 ? 1 - i / steps : i / steps));
           frames(12);
         }
+        reset();
+        const paragraph = document.querySelector('p');
+        paragraph.style.cssText =
+          'position:absolute;left:350px;top:390px;width:500px;margin:0;font:20px/40px sans-serif';
+        pointer(410);
+        frames(140);
+        if (host.dataset.reading !== 'hover' || host.dataset.state !== 'sit')
+          throw Error('Pet did not sit beside the text: ' + host.dataset.state);
+        const canvas = host.shadowRoot.querySelector('canvas');
+        const bounds = canvas.getBoundingClientRect();
+        const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+        let visible = 0;
+        for (let i = 3; i < pixels.length; i += 4) {
+          if (pixels[i] < 40) continue;
+          const x = bounds.left + ((i >> 2) % canvas.width);
+          if (x >= 350) throw Error('Pet overlaps the text column');
+          if (x >= 0) visible++;
+        }
+        if (visible < 300) throw Error('Pet left viewport');
+        getSelection().selectAllChildren(paragraph);
+        document.dispatchEvent(new Event('selectionchange'));
+        pointer(900);
+        frames(240);
+        if (host.dataset.reading !== 'selection' || canvas.hidden || !ball.hidden)
+          throw Error('Pet disappeared while reading');
+        getSelection().removeAllRanges();
+        document.dispatchEvent(new Event('selectionchange'));
+        frames(100);
+        const final = canvas.getBoundingClientRect();
+        if (host.dataset.reading || canvas.hidden || Math.abs(final.x + final.width / 2 - 900) > 110)
+          throw Error('Pet did not return after reading');
+
+        // Hover only. Click during the grace period, at wake-up, or after
+        // redirecting the pet in the middle of its return.
+        reset();
+        pointer(410);
+        frames(index % 3 === 0 ? 360 : 140);
+        if (host.dataset.reading !== 'hover' || !getSelection().isCollapsed)
+          throw Error('Expected hover without selection');
+        const position = () => {
+          const rect = canvas.getBoundingClientRect();
+          return rect.left + rect.width / 2;
+        };
+        pointer(index % 3 === 2 ? 80 : 1040);
+        const delay = [8, 1, 18][index % 3];
+        frames(delay);
+        const start = position();
+        const button = Math.floor(index / 3) % 3;
+        let previous = start;
+        let maxStep = 0;
+        let pawAt = null;
+        for (let i = 0; i < 75; i++) {
+          if (i === 0) pointer(1040, 'pointerdown', button, [1, 4, 2][button]);
+          else if (i === 1) pointer(1040, 'pointerup', button);
+          else frames(1);
+          const current = position();
+          maxStep = Math.max(maxStep, Math.abs(current - previous));
+          if (host.dataset.state === ['pawLeft', 'pawBoth', 'pawRight'][button] && pawAt === null)
+            pawAt = current;
+          previous = current;
+        }
+        if (
+          start > 650 ||
+          maxStep > 90 ||
+          pawAt === null ||
+          Math.abs(pawAt - 1040) > 115 ||
+          Math.abs(previous - 1040) > 115 ||
+          !ball.hidden ||
+          canvas.hidden
+        )
+          throw Error('Hover return failed: ' + JSON.stringify({ start, maxStep, pawAt, previous }));
         return { coat: host.dataset.coat, states: [...states] };
-      });
+      }, index);
       assert.equal(result.coat, id);
       for (const action of ['walk', 'run', 'idle', 'sit', 'lieDown', 'sleep', 'wake',
         'pawLeft', 'pawRight', 'pawBoth', 'stretch', 'roll', 'purr360', 'spinFall'])
         assert(result.states.includes(action), id + ' missing ' + action + ' (' + result.states + ')');
       assert.deepEqual(errors, []);
     }
-    console.log('PASS 18 pets × 14 motion states, yarn release and fade');
+    console.log('PASS 18 pets × 14 motion states, yarn, selection return and smooth hover-click return');
   } finally {
     await browser.close();
   }

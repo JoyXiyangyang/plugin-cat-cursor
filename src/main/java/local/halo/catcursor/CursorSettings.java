@@ -90,26 +90,17 @@ record CursorSettings(Map<String, JsonNode> groups) {
                     case "custom" -> number("appearance", "percent", 100, 60, 160);
                     default -> 100;
                 };
-        return Map.of(
-                "src",
-                "/plugins/plugin-cat-cursor/assets/cat-cursor.js?v=" + version,
-                "defer",
-                "defer",
-                "data-coat",
-                COATS.contains(coat) ? coat : "black",
-                "data-scale",
-                Double.toString(size / 100.0),
-                "data-pointer",
-                "dot".equals(value("appearance", "pointer", "native")) ? "dot" : "native",
-                "data-fps",
-                Set.of("30", "60", "120").contains(fps) ? fps : "60",
-                "data-sleep",
-                Integer.toString(number("motion", "sleep", 0, 0, 300)),
-                "data-yarn",
-                flag("motion", "yarn", true),
-                "data-mobile",
-                flag("display", "mobile", false),
-                "data-toggle",
-                flag("display", "toggle", true));
+        return Map.ofEntries(
+                Map.entry("src", "/plugins/plugin-cat-cursor/assets/cat-cursor.js?v=" + version),
+                Map.entry("defer", "defer"),
+                Map.entry("data-coat", COATS.contains(coat) ? coat : "black"),
+                Map.entry("data-scale", Double.toString(size / 100.0)),
+                Map.entry("data-pointer", "dot".equals(value("appearance", "pointer", "native")) ? "dot" : "native"),
+                Map.entry("data-fps", Set.of("30", "60", "120").contains(fps) ? fps : "60"),
+                Map.entry("data-sleep", Integer.toString(number("motion", "sleep", 0, 0, 300))),
+                Map.entry("data-reading", flag("motion", "reading", true)),
+                Map.entry("data-yarn", flag("motion", "yarn", true)),
+                Map.entry("data-mobile", flag("display", "mobile", false)),
+                Map.entry("data-toggle", flag("display", "toggle", true)));
     }
 }

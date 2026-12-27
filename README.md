@@ -9,7 +9,8 @@
     <a href="./LICENSE"><img alt="MIT 许可" src="https://img.shields.io/badge/license-MIT-555555?style=flat-square"></a>
   </p>
   <p>
-    <strong><a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.1.0/cat-cursor-preview.html">下载互动预览</a></strong> ·
+    <strong><a href="https://isaca.cc/">演示站 isaca.cc</a></strong> ·
+    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.1.0/cat-cursor-preview.html">下载互动预览</a> ·
     <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/tag/v1.1.0">下载 v1.1.0</a> ·
     <a href="#安装与升级">安装与升级</a> ·
     <a href="#访客互动">访客互动</a> ·
@@ -18,6 +19,9 @@
     <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/issues">问题反馈</a>
   </p>
 </div>
+
+> [!NOTE]
+> 当前源码为 **1.2.0-beta.2**，上方下载链接仍指向稳定版 **1.1.0**。要体验阅读避让，请在当前源码目录运行 `./gradlew build`，再按下文运行浏览器测试。用浏览器打开生成的 `build/distributions/cat-cursor-preview.html`，将鼠标停在示例文字上并拖选两行。测试版安装包位于 `build/libs/plugin-cat-cursor-1.2.0-beta.2.jar`。
 
 你可以让一只黑猫守着首页，也可以从 **12 款猫咪和 6 款其他宠物** 中随机选一只陪访客读文章。访客在同一标签页翻篇、返回或刷新，遇到的还是刚才那一只。
 
@@ -92,6 +96,7 @@ Linux 可执行 `sha256sum -c --ignore-missing SHA256SUMS`，macOS 可执行 `sh
 | 试试这样操作 | 宠物的反应 |
 | --- | --- |
 | 移动鼠标，然后停一会儿 | 跟着走或跑，停下来会坐下、趴下、入睡。再移动就会醒来 |
+| 在正文上停留或拖选文字（1.2.0 测试版） | 宠物走到旁边坐下。松开鼠标后，只要选区还在，它就继续等候。清空选区并离开文字后恢复跟随 |
 | 单击左键、右键或中键 | 分别挥左爪、右爪或双爪。浏览器的右键菜单、中键开页仍可用 |
 | 在空白处按住左键，拖动超过 5 像素 | 伸爪推毛线球。松手后球会滚动并淡出 |
 | 松开所有按键，缓慢左右晃动鼠标 | 不同宠物会转圈、摇尾或做出其他反应 |
@@ -121,6 +126,7 @@ Linux 可执行 `sha256sum -c --ignore-missing SHA256SUMS`，macOS 可执行 `sh
 
 | 设置项 | 默认值 | 调整方式 |
 | --- | --- | --- |
+| 阅读时避让文字（1.2.0 测试版） | 开启 | 鼠标在文字上停留约 0.16 秒后让开，直接拖选也能触发。关闭后恢复 1.1.0 选字时暂时隐藏的行为 |
 | 拖动时推毛线球 | 开启 | 希望只保留跟随、挥爪等动作时可关闭 |
 | 入睡等待时间（秒） | 0 | 0 沿用原版节奏。填 1 至 300，宠物坐下并等待相应时间后开始趴下 |
 | 活动帧率上限 | 60 FPS | 可选 30、60、120 FPS。实际帧率受设备和屏幕限制，入睡后降至约 10 FPS |
@@ -142,7 +148,9 @@ Linux 可执行 `sha256sum -c --ignore-missing SHA256SUMS`，macOS 可执行 `sh
 
 ### 浏览偏好与隐私
 
-动画在浏览器本地运行，插件不收集或上传鼠标轨迹。宠物会在访客选中文字、编辑表单或打开受支持的灯箱时暂时隐藏。系统开启「减少动态效果」时，动画默认暂停。
+动画在浏览器本地运行，插件不收集或上传鼠标轨迹。阅读避让只使用文字和选区在页面中的位置，无需保存选中的内容。宠物优先停在段落两侧，空间不足时会尝试上方或下方。大段选区占满屏幕时，它会退到边缘并降低不透明度。阅读避让适用于鼠标，触屏选字仍会暂时隐藏宠物。
+
+编辑表单或打开受支持的灯箱时，宠物会暂时隐藏。系统开启「减少动态效果」时，动画默认暂停。
 
 插件通过当前站点的 `sessionStorage` 保存随机结果和暂停偏好。同一标签页的刷新、翻页、前进和后退都会保留选择。新会话重新抽取，可能恰好抽中同一只。复制标签页或恢复浏览器会话时，浏览器可能沿用旧选择。禁用站点存储后，刷新可能丢失这些偏好。
 

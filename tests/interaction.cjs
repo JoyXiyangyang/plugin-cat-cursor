@@ -63,7 +63,9 @@ async function interactions(browser) {
   await p.locator('input').blur();
   await p.locator('p').evaluate((el) => getSelection().selectAllChildren(el));
   await move(82, 72);
-  await state('hidden');
+  await p.locator('#halo-cat-cursor[data-reading=selection]').waitFor();
+  assert(await host.locator('canvas').first().isVisible());
+  assert.equal(await ball.isVisible(), false);
   assert.equal(await p.evaluate(() => getSelection().toString()), 'Text for selection and copy');
   await p.evaluate(() => getSelection().removeAllRanges());
   await move(580, 340);

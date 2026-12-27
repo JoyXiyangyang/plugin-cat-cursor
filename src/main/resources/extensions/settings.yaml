@@ -65,6 +65,11 @@ spec:
       label: 互动与性能
       formSchema:
         - $formkit: switch
+          name: reading
+          label: 阅读时避让文字
+          help: 鼠标停在正文上时，宠物走到旁边等候。选中文字后会继续避让。关闭后恢复选字时隐藏的行为。
+          value: true
+        - $formkit: switch
           name: yarn
           label: 拖动时推毛线球
           help: 在页面空白处按住鼠标左键拖动。选字与拖动链接时保留网页原有操作。
