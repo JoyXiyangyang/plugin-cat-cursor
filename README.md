@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="./docs/images/logo.png" width="76" height="76" alt="猫猫光标标志">
+  <img src="https://github.com/user-attachments/assets/4970de02-900b-4bdb-ab97-79a6f3951460" width="76" height="76" alt="猫猫光标标志">
   <h1>猫猫光标</h1>
   <p>给 Halo 博客添一只会追鼠标、推毛线球，玩累了还会趴下睡觉的小宠物。</p>
   <p>
-    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/tag/v1.2.0"><img alt="插件版本 1.2.0" src="https://img.shields.io/badge/version-1.2.0-c95624?style=flat-square"></a>
-    <a href="./src/main/resources/plugin.yaml"><img alt="Halo 2.27.0 及以上" src="https://img.shields.io/badge/Halo-%E2%89%A5%202.27.0-1479e8?style=flat-square"></a>
-    <a href="./build.gradle"><img alt="Java 21" src="https://img.shields.io/badge/Java-21-333333?style=flat-square"></a>
-    <a href="./LICENSE"><img alt="MIT 许可" src="https://img.shields.io/badge/license-MIT-555555?style=flat-square"></a>
+    <a href="https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/tag/v1.2.0"><img alt="插件版本 1.2.0" src="https://github.com/user-attachments/assets/1760ee35-d979-4cf6-b09d-1c7997bcde83"></a>
+    <a href="./src/main/resources/plugin.yaml"><img alt="Halo 2.27.0 及以上" src="https://github.com/user-attachments/assets/d8dc7f93-27f0-4e70-91b5-6a5c477aafdf"></a>
+    <a href="./build.gradle"><img alt="Java 21" src="https://github.com/user-attachments/assets/2f3afecf-7ccd-493a-aa6e-bfeafca4e409"></a>
+    <a href="./LICENSE"><img alt="MIT 许可" src="https://github.com/user-attachments/assets/cf89c1ef-6bb2-426e-bc3c-2126e8fb32c4"></a>
   </p>
   <p>
     <strong><a href="https://isaca.cc/">演示站 isaca.cc</a></strong> ·
@@ -24,18 +24,18 @@
 
 **[下载离线预览](https://github.com/JoyXiyangyang/plugin-cat-cursor/releases/download/v1.2.0/cat-cursor-preview.html)**，用桌面浏览器打开 HTML 就能玩，无需安装 Halo。把鼠标停在示例文字上，宠物会走到段落旁边坐下。拖选几行文字，它会一直等到你取消选择。快速移到空白处点击，它会跑过来再挥爪。
 
-![离线预览实录，橘猫追着鼠标跑，伸爪推起毛线球，随后翻滚](./docs/images/preview.gif)
+![离线预览实录，橘猫追着鼠标跑，伸爪推起毛线球，随后翻滚](https://github.com/user-attachments/assets/7acb2d22-5465-47dd-93f7-c20f639cdbfc)
 
 <details>
 <summary>查看深色背景下的赤狐和 18 款宠物的正面、侧面造型</summary>
 
 #### 深色背景与其他宠物
 
-![深色预览中选中的赤狐，下方可切换棕色小狗、巴哥犬、腊肠犬、金丝熊和灰兔](./docs/images/fox-dark.png)
+![深色预览中选中的赤狐，下方可切换棕色小狗、巴哥犬、腊肠犬、金丝熊和灰兔](https://github.com/user-attachments/assets/daeb52bf-b3d1-4e70-9973-e01896698b7e)
 
 #### 全部宠物
 
-![12 款猫咪和 6 款其他宠物的正面站姿与侧面走姿](./docs/pets.png)
+![12 款猫咪和 6 款其他宠物的正面站姿与侧面走姿](https://github.com/user-attachments/assets/b65a35ef-b443-4148-b17e-4143f83cc3f5)
 
 </details>
 
